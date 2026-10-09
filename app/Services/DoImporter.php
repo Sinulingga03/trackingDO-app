@@ -34,8 +34,10 @@ class DoImporter
         $work = function () use ($path, $apply, $keyCols, $skip, &$stats) {
             $fh = fopen($path, 'r');
             $first = (string) fgets($fh);
-            rewind($fh);
-            $delim = substr_count($first, ';') > substr_count($first, ',') ? ';' : ',';
+$header = (string) fgets($fh);
+rewind($fh);
+$sample = $header !== '' ? $header : $first;
+$delim = substr_count($sample, ';') > substr_count($sample, ',') ? ';' : ',';
 
             $existing = [];
             foreach (DeliveryOrder::all() as $o) {
